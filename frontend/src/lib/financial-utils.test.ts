@@ -44,6 +44,20 @@ describe("computeKPIs", () => {
     });
   });
 
+  it("returns zero profit and margin when income equals outcome", () => {
+    const movements = [
+      sampleMovements[0],
+      { ...sampleMovements[1], amount: 1000 },
+    ];
+
+    expect(computeKPIs(movements)).toEqual({
+      totalIncome: 1000,
+      totalOutcome: 1000,
+      profit: 0,
+      profitPercent: 0,
+    });
+  });
+
   it("returns 0 profitPercent when there is no income", () => {
     const onlyOutcomes: FinancialMovement[] = [
       {
