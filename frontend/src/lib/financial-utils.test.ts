@@ -122,6 +122,16 @@ describe("formatters", () => {
     expect(formatCurrency(1234.56)).toBe("$1,235");
   });
 
+  it.each([
+    [0, "$0"],
+    [-1234, "-$1,234"],
+    [1234567, "$1,234,567"],
+    [1.49, "$1"],
+    [1.5, "$2"],
+  ])("formats currency %s as %s", (value, expected) => {
+    expect(formatCurrency(value)).toBe(expected);
+  });
+
   it("formats percent with one decimal", () => {
     expect(formatPercent(15.555)).toBe("15.6%");
   });
