@@ -44,6 +44,20 @@ describe("computeKPIs", () => {
     });
   });
 
+  it("returns zero profit and margin when income equals outcome", () => {
+    const movements = [
+      sampleMovements[0],
+      { ...sampleMovements[1], amount: 1000 },
+    ];
+
+    expect(computeKPIs(movements)).toEqual({
+      totalIncome: 1000,
+      totalOutcome: 1000,
+      profit: 0,
+      profitPercent: 0,
+    });
+  });
+
   it("returns 0 profitPercent when there is no income", () => {
     const onlyOutcomes: FinancialMovement[] = [
       {
@@ -106,6 +120,16 @@ describe("computeMonthlyData", () => {
 describe("formatters", () => {
   it("formats currency without decimals", () => {
     expect(formatCurrency(1234.56)).toBe("$1,235");
+  });
+
+  it.each([
+    [0, "$0"],
+    [-1234, "-$1,234"],
+    [1234567, "$1,234,567"],
+    [1.49, "$1"],
+    [1.5, "$2"],
+  ])("formats currency %s as %s", (value, expected) => {
+    expect(formatCurrency(value)).toBe(expected);
   });
 
   it("formats percent with one decimal", () => {
